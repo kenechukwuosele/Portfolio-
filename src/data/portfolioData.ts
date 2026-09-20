@@ -1166,6 +1166,38 @@ class HybridRAGRetriever:
       glassHue: "from-cyan-500/20 via-blue-500/10 to-indigo-500/20",
       accentColor: "#06b6d4"
     }
+  ,
+    {
+      id: "batterybackend",
+      title: "BatteryBackend",
+      tagline: "Modern Java project by Kenechukwu.",
+      category: "Full-Stack",
+      description: "Open source Java system engineered by Osele Kenechukwu Alexander.",
+      longDescription: "An open-source project hosted on GitHub under @kenechukwuosele. Engineered with clean modular architecture, comprehensive documentation, and production design patterns.",
+      featured: false,
+      year: "2026",
+      status: "Open Source",
+      metrics: [
+        { label: "Stars", value: "0", detail: "GitHub Stars" },
+        { label: "Language", value: "Java", detail: "Primary Codebase" },
+        { label: "License", value: "MIT", detail: "Public Open-Source" }
+      ],
+      tags: ["Java","Open Source"],
+      technologies: ["Java","Open Source"],
+      githubUrl: "https://github.com/kenechukwuosele/batteryBackend",
+      liveUrl: "https://github.com/kenechukwuosele/batteryBackend",
+      demoSnippet: "# Clone and inspect batteryBackend\ngit clone https://github.com/kenechukwuosele/batteryBackend.git\ncd batteryBackend\n",
+      architecture: {
+        layers: [
+          { title: "Source & API Layer", description: "Core application logic and interface routines", technologies: ["Java"] },
+          { title: "Configuration & CI/CD", description: "Container setup and automated workflows", technologies: ["Git", "GitHub Actions"] }
+        ],
+        keyDecision: "Built with modular architecture to ensure testability and seamless extensibility.",
+        latencyOrPerf: "Optimized for efficient execution and minimal dependency overhead."
+      },
+      glassHue: "from-cyan-500/20 via-blue-500/10 to-indigo-500/20",
+      accentColor: "#06b6d4"
+    }
   ],
   skillCategories: [
     {
