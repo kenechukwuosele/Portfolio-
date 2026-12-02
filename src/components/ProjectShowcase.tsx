@@ -132,16 +132,14 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                 </div>
 
                 <div className="space-y-2">
-                  <h3 className="text-2xl font-bold text-white tracking-tight">
-                    <MotionText text={project.title} typing />
-                  </h3>
+                  <h3 className="text-2xl font-bold text-white tracking-tight">{project.title}</h3>
                   <p className="text-sm sm:text-base text-[#86868b] leading-relaxed font-normal">
                     {project.description}
                   </p>
                 </div>
 
                 {/* Clean Metrics Bento Cells */}
-                <div className="grid grid-cols-3 gap-2.5 pt-2">
+                {project.metrics.length > 0 && <div className="grid grid-cols-3 gap-2.5 pt-2">
                   {project.metrics.slice(0, 3).map((m, mIdx) => (
                     <div 
                       key={mIdx}
@@ -152,7 +150,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
                       <span className="text-xs text-[#86868b] block truncate">{m.detail}</span>
                     </div>
                   ))}
-                </div>
+                </div>}
               </div>
 
               {/* Bottom Actions & Tech Tags */}

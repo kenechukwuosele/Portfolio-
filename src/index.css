@@ -42,6 +42,13 @@
 .contribution-grid [data-level="2"] { background: #187baa; }
 .contribution-grid [data-level="3"] { background: #38bdf8; }
 .contribution-grid [data-level="4"] { background: #a4e4ff; }
+.calendar-wave span { animation: contribution-wave .46s cubic-bezier(.2,.65,.3,1) both; }
+@keyframes contribution-wave {
+  from { opacity: .18; transform: translateY(7px) scale(.65); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.08); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .calendar-wave span { animation: none; } }
 .title-i, .title-period { position: relative; display: inline-block; }
 .title-i > .title-dot {
   position: absolute;
