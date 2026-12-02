@@ -27,14 +27,14 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
 }) => {
   const timeline = React.useRef<HTMLDivElement>(null);
   return (
-    <section id="experience" className="py-24 px-6 sm:px-12 max-w-6xl mx-auto space-y-10">
+    <section id="experience" className="py-12 sm:py-16 px-6 sm:px-12 max-w-6xl mx-auto space-y-8">
       {/* Apple Section Header */}
       <motion.div 
         initial="hidden"
         whileInView="visible"
         viewport={defaultViewport}
         variants={staggerContainer}
-        className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-2 border-t border-white/[0.08] pt-12"
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-2 border-t border-white/[0.08] pt-8"
       >
         <div className="space-y-3">
           <motion.p 

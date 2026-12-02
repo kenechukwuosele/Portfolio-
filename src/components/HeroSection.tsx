@@ -102,7 +102,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section 
       id="hero" 
-      className="relative min-h-[85vh] flex flex-col justify-center pt-28 sm:pt-36 pb-20 px-6 sm:px-12 max-w-6xl mx-auto"
+      className="relative flex flex-col justify-center pt-28 sm:pt-36 pb-12 sm:pb-16 px-6 sm:px-12 max-w-6xl mx-auto"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
         
@@ -207,7 +207,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <PortraitReveal src={data.developer.avatarUrl || "/profile.jpg"} alt="Osele Kenechukwu Alexander" />
 
               {/* Bottom Overlay Name & Title */}
-              <div className="absolute bottom-12 left-3 right-3 p-3.5 rounded-xl bg-black/80 border border-white/[0.08] backdrop-blur-md flex items-center justify-between pointer-events-none">
+              <div className="absolute bottom-3 left-3 right-3 p-3.5 rounded-xl bg-black/80 border border-white/[0.08] backdrop-blur-md flex items-center justify-between pointer-events-none">
                 <div className="space-y-0.5">
                   <p className="text-sm font-semibold text-white">
                     {data.developer.name}

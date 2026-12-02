@@ -48,14 +48,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   return (
-    <section id="contact" className="py-24 sm:py-32 px-6 sm:px-12 max-w-6xl mx-auto space-y-12">
+    <section id="contact" className="py-12 sm:py-16 px-6 sm:px-12 max-w-6xl mx-auto space-y-8">
       {/* Apple Section Header */}
       <motion.div 
         initial="hidden"
         whileInView="visible"
         viewport={defaultViewport}
         variants={staggerContainer}
-        className="text-center space-y-3 max-w-2xl mx-auto border-t border-white/[0.08] pt-12"
+        className="text-center space-y-3 max-w-2xl mx-auto border-t border-white/[0.08] pt-8"
       >
         <motion.p 
           variants={fadeInUp} 

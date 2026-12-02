@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { PointerEvent, RefObject } from 'react';
 import { motion, useInView, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 
-export function MotionText({ text, typing = false }: { text: string; typing?: boolean }) {
+export function MotionText({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const visible = useInView(ref, { once: true, amount: 0.15 });
   const reduced = useReducedMotion();
-  let glyphIndex = 0;
   let dotIndex = 0;
 
   return <span ref={ref} className={visible && !reduced ? 'title-playing' : undefined}>
@@ -15,11 +14,10 @@ export function MotionText({ text, typing = false }: { text: string; typing?: bo
       {text.split(/(\s+)/).map((word, wordIndex) => /^\s+$/.test(word) ? word :
         <span key={wordIndex} className="title-word">{[...word].map((letter, index) => {
           const dotted = letter === 'i' || letter === '.';
-          const delay = glyphIndex++ * 24;
-          return <span key={index} className={typing ? 'title-glyph' : undefined} style={{ animationDelay: `${delay}ms` }}>
+          return <span key={index}>
             {dotted ? <span className={letter === 'i' ? 'title-i' : 'title-period'}>
               {letter === 'i' ? 'ı' : null}
-              <span className="title-dot" style={{ animationDelay: `${(typing ? delay : 0) + dotIndex++ * 65}ms` }}>
+              <span className="title-dot" style={{ animationDelay: `${dotIndex++ * 65}ms` }}>
                 {letter === '.' ? '.' : null}
               </span>
             </span> : letter}
@@ -34,10 +32,9 @@ export function PortraitReveal({ src, alt }: { src: string; alt: string }) {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-5%', '5%']);
-  const [full, setFull] = useState(false);
 
   function reveal(event: PointerEvent<HTMLDivElement>) {
-    if (reduced || full || (event.type === 'pointermove' && event.pointerType !== 'mouse' && !event.buttons)) return;
+    if (reduced || (event.type === 'pointermove' && event.pointerType !== 'mouse' && !event.buttons && !event.pressure)) return;
     const frame = event.currentTarget;
     const bounds = frame.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width;
@@ -51,19 +48,15 @@ export function PortraitReveal({ src, alt }: { src: string; alt: string }) {
 
   const reset = () => ref.current?.classList.remove('portrait-peek');
 
-  return <>
-    <div ref={ref} id="portfolio-portrait" className={`portrait-frame h-64 sm:h-72 ${full ? 'portrait-full' : ''}`}
+  return (
+    <div ref={ref} id="portfolio-portrait" className="portrait-frame h-64 sm:h-72"
       onPointerDown={reveal} onPointerMove={reveal} onPointerLeave={reset}
       onPointerUp={event => { if (event.pointerType !== 'mouse') reset(); }} onPointerCancel={reset}>
       <motion.img src={src} alt={alt} className="portrait-original" fetchPriority="high"
         style={{ y: reduced ? 0 : y, scale: 1.11 }} />
       <div className="portrait-underlay" aria-hidden="true"><img src="/portrait-engraving.jpg" alt="" /></div>
     </div>
-    <button type="button" className="portrait-switch" aria-controls="portfolio-portrait"
-      onClick={() => { reset(); setFull(value => !value); }}>
-      {full ? 'Show portrait' : 'Show engraving'}
-    </button>
-  </>;
+  );
 }
 
 export function PortfolioCursor() {

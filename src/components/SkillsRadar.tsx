@@ -43,14 +43,14 @@ export const SkillsRadar: React.FC<SkillsRadarProps> = ({
   ];
 
   return (
-    <section id="skills" className="py-24 sm:py-32 px-6 sm:px-12 max-w-6xl mx-auto space-y-12">
+    <section id="skills" className="py-12 sm:py-16 px-6 sm:px-12 max-w-6xl mx-auto space-y-8">
       {/* Apple Section Header */}
       <motion.div 
         initial="hidden"
         whileInView="visible"
         viewport={defaultViewport}
         variants={staggerContainer}
-        className="space-y-3 border-t border-white/[0.08] pt-12"
+        className="space-y-3 border-t border-white/[0.08] pt-8"
       >
         <motion.p 
           variants={fadeInUp} 

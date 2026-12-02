@@ -36,14 +36,14 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
     : projects.filter(p => p.category === activeCategory);
 
   return (
-    <section id="projects" className="py-24 sm:py-32 px-6 sm:px-12 max-w-6xl mx-auto space-y-12">
+    <section id="projects" className="py-12 sm:py-16 px-6 sm:px-12 max-w-6xl mx-auto space-y-8">
       {/* Apple Section Header */}
       <motion.div 
         initial="hidden"
         whileInView="visible"
         viewport={defaultViewport}
         variants={staggerContainer}
-        className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-2 border-t border-white/[0.08] pt-12"
+        className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-2 border-t border-white/[0.08] pt-8"
       >
         <div className="space-y-3">
           <motion.p 
@@ -57,7 +57,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
             variants={headingReveal} 
             className="apple-headline text-4xl sm:text-5xl font-bold text-white"
           >
-            <MotionText text="Crafted for scale and " typing /><span className="apple-intelligence-gradient font-bold"><MotionText text="intelligence." typing /></span>
+            <MotionText text="Crafted for scale and " /><span className="apple-intelligence-gradient font-bold"><MotionText text="intelligence." /></span>
           </motion.h2>
           
           <motion.p 
@@ -117,7 +117,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
               initial="hidden"
               animate="visible"
               exit={{ opacity: 0, scale: 0.96 }}
-              className="group border border-white/[0.08] bg-[#161617] rounded-[28px] p-7 sm:p-8 flex flex-col justify-between space-y-6 shadow-2xl transition-all duration-300"
+              className="group border border-white/[0.08] bg-[#161617] rounded-[28px] p-7 sm:p-8 flex flex-col justify-between space-y-5 shadow-2xl"
               id={`project-card-${project.id}`}
             >
               {/* Top Info */}

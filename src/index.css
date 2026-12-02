@@ -62,8 +62,6 @@
 }
 .title-period > .title-dot { display: inline-block; }
 .title-playing .title-dot { animation: portfolio-dot .76s both; }
-.title-playing .title-glyph { animation: portfolio-type .04s step-end both; }
-@keyframes portfolio-type { from { opacity: 0; } }
 @keyframes portfolio-dot {
   0% { transform: translate(-.36em, -.5em); opacity: 0; }
   26% { transform: translate(-.18em, .14em) scale(1.2,.75); }
@@ -89,8 +87,6 @@
   transition: transform .3s ease-out;
 }
 .portrait-peek { --portrait-radius: clamp(3.4rem, 10vw, 7rem); }
-.portrait-full { --portrait-radius: 150%; --portrait-drift-x: 0px !important; --portrait-drift-y: 0px !important; }
-.portrait-switch { display: block; margin: .5rem 0 0 auto; color: #7dd3fc; font-size: .875rem; cursor: pointer; }
 .portfolio-cursor { position: fixed; inset: 0 auto auto 0; z-index: 80; pointer-events: none; opacity: 0; transition: opacity .2s; }
 .portfolio-cursor::before { content: ""; display: block; width: 1.3rem; aspect-ratio: 1; margin: -.65rem; border: 1px solid #7dd3fc; border-radius: 50%; transition: transform .2s; }
 .portfolio-cursor.cursor-visible { opacity: .8; }
@@ -110,7 +106,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-cursor, .chariot-track { display: none; }
-  .title-dot, .title-glyph, .skill-category-selected { animation: none !important; }
+  .title-dot, .skill-category-selected { animation: none !important; }
   .portrait-underlay, .portrait-underlay img { transition: none; }
 }
 
