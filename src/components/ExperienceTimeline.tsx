@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { MotionText, ScrollRail } from './PortfolioMotion';
 import { 
   Briefcase, 
   Calendar, 
@@ -24,6 +25,7 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
   developerName = 'Kenechukwu Osele',
   developerEmail = 'oseleken9@gmail.com'
 }) => {
+  const timeline = React.useRef<HTMLDivElement>(null);
   return (
     <section id="experience" className="py-24 px-6 sm:px-12 max-w-6xl mx-auto space-y-10">
       {/* Apple Section Header */}
@@ -43,7 +45,7 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
           </motion.p>
           
           <motion.h2 variants={headingReveal} className="apple-headline text-4xl sm:text-5xl font-bold text-white">
-            Career & <span className="apple-intelligence-gradient font-bold">Background</span>
+            <MotionText text="Career & " /><span className="apple-intelligence-gradient font-bold">Background</span>
           </motion.h2>
           
           <motion.p variants={fadeInUp} className="apple-body text-base sm:text-lg max-w-xl">
@@ -277,10 +279,15 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
       </motion.div>
 
       {/* Experience Cards */}
-      <div className="space-y-6">
+      <div ref={timeline} className="experience-list-motion space-y-6">
+        <ScrollRail target={timeline} />
         {experience.map((item) => (
-          <div
+          <motion.div
             key={item.id}
+            initial={{ opacity: .58, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: .15 }}
+            transition={{ duration: .55 }}
             className="group rounded-[28px] border border-white/[0.08] bg-[#161617] p-7 sm:p-8 space-y-6 shadow-2xl transition-all duration-300"
             id={`experience-card-${item.id}`}
           >
@@ -289,7 +296,7 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <h3 className="text-2xl font-bold text-white tracking-tight">
-                    {item.role}
+                    <MotionText text={item.role} />
                   </h3>
                   <span className="text-xs text-sky-400 px-3 py-0.5 rounded-full bg-sky-400/10 border border-sky-400/20 font-medium">
                     {item.type}
@@ -353,7 +360,7 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
                 </span>
               ))}
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>

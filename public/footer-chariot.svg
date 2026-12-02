@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 152 65" fill="none">
+  <style>
+    .wheel { transform-origin: 34px 52px; animation: roll .46s linear infinite; }
+    .stride { transform-origin: 105px 41px; animation: gallop .28s ease-in-out infinite alternate; }
+    @keyframes roll { to { transform: rotate(360deg); } }
+    @keyframes gallop { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+    @media (prefers-reduced-motion: reduce) { .wheel, .stride { animation: none; } }
+  </style>
+  <g stroke="#d8bd82" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 34h46l-7 17H19zM15 34l-4-8m39 23 36-13"/>
+    <circle cx="34" cy="52" r="11"/>
+    <path class="wheel" d="M34 43v18m-9-9h18m-15-6 12 12m0-12L28 58"/>
+    <circle cx="37" cy="12" r="4"/>
+    <path d="M32 17c-5 5-5 12-2 17h12l-2-11m-9 10-6 1m14-13 13 5 17-1 50-2"/>
+    <path d="M32 10c3-5 8-5 11-1l-3 1M31 19l-13 6 6-8z"/>
+    <path d="M81 32c9-8 18-3 25-4 7-1 10-7 13-13l8-6 2 6 9 8-2 5-11-2c-1 8-5 14-12 17l-6 1-17-2c-6-1-11-3-12-8"/>
+    <path d="M83 34c-8-4-9-12-17-10m51-10c-6 1-9 6-11 12"/>
+    <path class="stride" d="m120 40 5 8 11 4-3 4-13-5-9-9m-19 1-5 8-9 7 4 3 11-7 7-10m-12-4-5 5-10 1-1 4 13-1 9-6"/>
+    <path d="M128 19h.1M125 25l-5-3M8 57h6m34 4h18"/>
+  </g>
+</svg>

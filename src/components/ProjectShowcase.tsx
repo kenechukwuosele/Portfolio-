@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { MotionText } from './PortfolioMotion';
 import { 
   Layers, 
   Sparkles, 
@@ -56,7 +57,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
             variants={headingReveal} 
             className="apple-headline text-4xl sm:text-5xl font-bold text-white"
           >
-            Crafted for scale and <span className="apple-intelligence-gradient font-bold">intelligence.</span>
+            <MotionText text="Crafted for scale and " typing /><span className="apple-intelligence-gradient font-bold"><MotionText text="intelligence." typing /></span>
           </motion.h2>
           
           <motion.p 
@@ -132,7 +133,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
 
                 <div className="space-y-2">
                   <h3 className="text-2xl font-bold text-white tracking-tight">
-                    {project.title}
+                    <MotionText text={project.title} typing />
                   </h3>
                   <p className="text-sm sm:text-base text-[#86868b] leading-relaxed font-normal">
                     {project.description}

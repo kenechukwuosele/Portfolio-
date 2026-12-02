@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { MotionText } from './PortfolioMotion';
 import { 
   Cpu, 
   Sparkles, 
@@ -59,7 +60,7 @@ export const SkillsRadar: React.FC<SkillsRadarProps> = ({
         </motion.p>
         
         <motion.h2 variants={headingReveal} className="apple-headline text-4xl sm:text-5xl font-bold text-white">
-          Engineering from <span className="apple-intelligence-gradient font-bold">first principles.</span>
+          <MotionText text="Engineering from " /><span className="apple-intelligence-gradient font-bold"><MotionText text="first principles." /></span>
         </motion.h2>
         
         <motion.p variants={fadeInUp} className="apple-body text-base sm:text-lg max-w-xl">
@@ -116,7 +117,7 @@ export const SkillsRadar: React.FC<SkillsRadarProps> = ({
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <Icon className={`w-4 h-4 ${isSelected ? 'text-black' : 'text-sky-400'}`} />
+                  <Icon className={`w-4 h-4 ${isSelected ? 'text-black skill-category-selected' : 'text-sky-400'}`} />
                   <span className={`font-semibold text-sm ${isSelected ? 'text-black' : 'text-white'}`}>{cat.title}</span>
                 </div>
                 <p className={`text-xs leading-relaxed font-normal pl-6 ${isSelected ? 'text-neutral-700' : 'text-[#86868b]'}`}>

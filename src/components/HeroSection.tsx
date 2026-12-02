@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
+import { PortraitReveal } from './PortfolioMotion';
 import { 
   Github, 
   Linkedin, 
@@ -23,6 +24,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onContactClick
 }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const reduced = useReducedMotion();
 
   // Typewriter effect alternating English and German
   const englishPhrase = "I build intelligent software systems";
@@ -34,6 +36,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [phraseIndex, setPhraseIndex] = useState(0);
 
   useEffect(() => {
+    if (reduced) return;
     const currentTarget = phrases[phraseIndex];
     let timeout: NodeJS.Timeout;
 
@@ -63,7 +66,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }
 
     return () => clearTimeout(timeout);
-  }, [displayedText, isDeleting, phraseIndex]);
+  }, [displayedText, isDeleting, phraseIndex, reduced]);
 
   // Render text with Apple Intelligence gradient on "intelligent software systems" / "intelligente Softwaresysteme"
   const renderTypedTitle = (text: string) => {
@@ -113,8 +116,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Hero Headline with English & German Typewriter */}
           <motion.div variants={fadeInUp} className="space-y-4">
             <h1 className="apple-headline text-4xl sm:text-6xl lg:text-7xl font-bold text-white min-h-[2.4em] sm:min-h-[2.2em] leading-[1.08]">
-              {renderTypedTitle(displayedText)}
-              <span className="inline-block w-1 h-7 sm:h-11 lg:h-14 ml-1.5 bg-sky-400 align-middle animate-pulse" />
+              {renderTypedTitle(reduced ? englishPhrase : displayedText)}
+              {!reduced && <span aria-hidden="true" className="inline-block w-1 h-7 sm:h-11 lg:h-14 ml-1.5 bg-sky-400 align-middle animate-pulse" />}
             </h1>
           </motion.div>
 
@@ -199,20 +202,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             
             {/* Portrait Container without floating badge */}
             <div className="relative rounded-2xl overflow-hidden bg-black">
-              <div className="h-64 sm:h-72 w-full overflow-hidden relative">
-                <img 
-                  src={data.developer.avatarUrl || "/profile.jpg"} 
-                  alt="Osele Kenechukwu Alexander - Software Engineer & AI Systems Developer in Lagos, Nigeria"
-                  width={512}
-                  height={512}
-                  className="w-full h-full object-cover object-[center_18%]"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </div>
+              <PortraitReveal src={data.developer.avatarUrl || "/profile.jpg"} alt="Osele Kenechukwu Alexander" />
 
               {/* Bottom Overlay Name & Title */}
-              <div className="absolute bottom-3 left-3 right-3 p-3.5 rounded-xl bg-black/80 border border-white/[0.08] backdrop-blur-md flex items-center justify-between">
+              <div className="absolute bottom-12 left-3 right-3 p-3.5 rounded-xl bg-black/80 border border-white/[0.08] backdrop-blur-md flex items-center justify-between pointer-events-none">
                 <div className="space-y-0.5">
                   <p className="text-sm font-semibold text-white">
                     {data.developer.name}

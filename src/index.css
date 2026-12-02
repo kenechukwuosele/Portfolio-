@@ -1,10 +1,22 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Geist Serif";
+  src: url("/GeistSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Geist Serif", Georgia, serif;
+  --font-serif: "Geist Serif", Georgia, serif;
+  --font-mono: "Geist Serif", Georgia, serif;
+}
+
 @layer base {
   :root {
-    --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-text: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
+    --font-display: "Geist Serif", Georgia, serif;
+    --font-text: "Geist Serif", Georgia, serif;
   }
 
   *, *::before, *::after {
@@ -29,6 +41,72 @@
   code, pre, kbd, samp {
     font-family: var(--font-mono) !important;
   }
+}
+
+.title-word { display: inline-block; white-space: nowrap; }
+.title-i, .title-period { position: relative; display: inline-block; }
+.title-i > .title-dot {
+  position: absolute;
+  top: .3em;
+  left: 50%;
+  translate: -50% 0;
+  width: .085em;
+  height: .085em;
+  border-radius: 50%;
+  background: #7dd3fc;
+}
+.title-period > .title-dot { display: inline-block; }
+.title-playing .title-dot { animation: portfolio-dot .76s both; }
+.title-playing .title-glyph { animation: portfolio-type .04s step-end both; }
+@keyframes portfolio-type { from { opacity: 0; } }
+@keyframes portfolio-dot {
+  0% { transform: translate(-.36em, -.5em); opacity: 0; }
+  26% { transform: translate(-.18em, .14em) scale(1.2,.75); }
+  52% { transform: translate(.13em, -.3em); }
+  76% { transform: translateY(.06em) scale(1.1,.82); }
+  90% { transform: translateY(-.09em); }
+  100% { transform: none; }
+}
+.portrait-frame { position: relative; overflow: hidden; border-radius: 1rem; background: #080808; touch-action: pan-y pinch-zoom; }
+.portrait-original, .portrait-underlay, .portrait-underlay img { width: 100%; height: 100%; }
+.portrait-original { object-fit: cover; object-position: center 18%; }
+.portrait-underlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: circle(var(--portrait-radius, 0px) at var(--portrait-x, 50%) var(--portrait-y, 50%));
+  transition: clip-path .2s ease-out;
+}
+.portrait-underlay img {
+  object-fit: cover;
+  object-position: center 78%;
+  transform: translate(var(--portrait-drift-x, 0px), var(--portrait-drift-y, 0px)) scale(1.07);
+  transition: transform .3s ease-out;
+}
+.portrait-peek { --portrait-radius: clamp(3.4rem, 10vw, 7rem); }
+.portrait-full { --portrait-radius: 150%; --portrait-drift-x: 0px !important; --portrait-drift-y: 0px !important; }
+.portrait-switch { display: block; margin: .5rem 0 0 auto; color: #7dd3fc; font-size: .875rem; cursor: pointer; }
+.portfolio-cursor { position: fixed; inset: 0 auto auto 0; z-index: 80; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.portfolio-cursor::before { content: ""; display: block; width: 1.3rem; aspect-ratio: 1; margin: -.65rem; border: 1px solid #7dd3fc; border-radius: 50%; transition: transform .2s; }
+.portfolio-cursor.cursor-visible { opacity: .8; }
+.portfolio-cursor.cursor-active::before { transform: scale(1.65); }
+.experience-list-motion { position: relative; padding-left: .8rem; }
+.experience-scroll-rail { position: absolute; inset: 0 auto 0 0; width: 2px; background: #7dd3fc; transform-origin: top; opacity: .65; }
+.chariot-track { position: relative; overflow: clip; height: 3.75rem; border-bottom: 1px solid #d8bd8240; }
+.footer-motion-rule { position: absolute; inset: 0 0 auto; height: 1px; background: #7dd3fc; transform-origin: left; }
+.chariot-rider { position: absolute; bottom: 0; width: 8rem; animation: ride-across 3.1s linear both, chariot-hop .28s ease-in-out 11; }
+@keyframes ride-across { from { left: -8rem; } to { left: 100%; } }
+@keyframes chariot-hop { 50% { transform: translateY(-2px) rotate(-1deg); } }
+.skill-category-selected { animation: skill-category-hop .5s ease-out; }
+@keyframes skill-category-hop {
+  30% { transform: translateY(-5px) rotate(-14deg); }
+  58% { transform: translateY(0) scale(1.12,.88); }
+  78% { transform: translateY(-2px) rotate(5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-cursor, .chariot-track { display: none; }
+  .title-dot, .title-glyph, .skill-category-selected { animation: none !important; }
+  .portrait-underlay, .portrait-underlay img { transition: none; }
 }
 
 /* =========================================================

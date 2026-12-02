@@ -4,6 +4,8 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { motion, MotionConfig } from 'motion/react';
+import { FooterChariot, PortfolioCursor } from './components/PortfolioMotion';
 import { initialPortfolioData } from './data/portfolioData';
 import { PortfolioData, Project, ThemeMode } from './types/portfolio';
 import { LiquidCanvas } from './components/LiquidCanvas';
@@ -54,7 +56,6 @@ export default function App() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'e') {
         e.preventDefault();
-        soundFx.playGlassTap(1600, 0.05);
         setAdminOpen(prev => !prev);
       }
     };
@@ -96,11 +97,6 @@ export default function App() {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const handleToggleSound = () => {
-    const nextVal = soundFx.toggle();
-    setSoundEnabled(nextVal);
-  };
 
   const handleUpdateDeveloperName = (name: string, title: string, bio: string) => {
     setData(prev => ({
@@ -220,17 +216,18 @@ export default function App() {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }
   };
 
   return (
-    <div className={`min-h-screen relative font-sans transition-colors duration-500 selection:bg-sky-500/20 selection:text-sky-300 ${
+    <MotionConfig reducedMotion="user"><div className={`min-h-screen relative font-sans transition-colors duration-500 selection:bg-sky-500/20 selection:text-sky-300 ${
       theme === 'light' 
         ? 'light-theme bg-white text-[#1d1d1f]' 
         : 'bg-[#000000] text-[#f5f5f7]'
     }`}>
 
+      <PortfolioCursor />
       {/* WebGL Liquid Optical Shader Canvas */}
       <LiquidCanvas 
         theme={theme}
@@ -278,7 +275,12 @@ export default function App() {
       </main>
 
       {/* Minimalist Apple HIG Footer */}
-      <footer className="relative z-10 px-6 sm:px-12 py-16 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-white/[0.08] max-w-6xl mx-auto">
+      <footer className="relative z-10 border-t border-white/[0.08] max-w-6xl mx-auto">
+        <motion.div className="footer-motion-rule" aria-hidden="true" initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: .85 }} />
+        <motion.div initial={{ opacity: .55, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: .2 }} transition={{ duration: .6 }}
+          className="px-6 sm:px-12 py-16 flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="space-y-1 text-center md:text-left">
           <p className="text-sm font-semibold text-white">
             {data.developer.name}
@@ -314,6 +316,8 @@ export default function App() {
             <ArrowUp className="w-3.5 h-3.5" />
           </button>
         </div>
+        </motion.div>
+        <FooterChariot />
       </footer>
 
       {/* Interactive Case Study Modal */}
@@ -345,6 +349,6 @@ export default function App() {
         onResetData={handleResetData}
         onImportData={handleImportData}
       />
-    </div>
+    </div></MotionConfig>
   );
 }

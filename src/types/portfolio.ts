@@ -49,7 +49,7 @@ export interface SkillCategory {
   description: string;
   skills: {
     name: string;
-    level: 'Expert' | 'Advanced' | 'Proficient';
+    level: 'Expert' | 'Advanced' | 'Proficient' | 'Intermediate';
     iconName?: string;
     years: number;
     highlight?: string;
@@ -62,7 +62,7 @@ export interface ExperienceItem {
   company: string;
   location: string;
   period: string;
-  type: 'Full-time' | 'Contract' | 'Founding' | 'Open Source';
+  type: 'Full-time' | 'Contract' | 'Founding' | 'Open Source' | 'Internship' | 'Volunteer';
   description: string;
   achievements: string[];
   technologies: string[];

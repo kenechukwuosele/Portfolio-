@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
+import { MotionText } from './PortfolioMotion';
 import { 
   Mail, 
   Send, 
@@ -64,7 +65,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         </motion.p>
         
         <motion.h2 variants={headingReveal} className="apple-headline text-4xl sm:text-5xl font-bold text-white">
-          Get in <span className="apple-intelligence-gradient font-bold">Touch</span>
+          <MotionText text="Get in " /><span className="apple-intelligence-gradient font-bold">Touch</span>
         </motion.h2>
         
         <motion.p variants={fadeInUp} className="apple-body text-base sm:text-lg max-w-xl mx-auto">
