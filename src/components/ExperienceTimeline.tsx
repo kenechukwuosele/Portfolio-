@@ -288,7 +288,7 @@ export const ExperienceTimeline: React.FC<ExperienceTimelineProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: .15 }}
             transition={{ duration: .55 }}
-            className="group rounded-[28px] border border-white/[0.08] bg-[#161617] p-7 sm:p-8 space-y-6 shadow-2xl transition-all duration-300"
+            className="group scroll-mt-24 rounded-[28px] border border-white/[0.08] bg-[#161617] p-7 sm:p-8 space-y-6 shadow-2xl transition-all duration-300"
             id={`experience-card-${item.id}`}
           >
             {/* Header Info */}

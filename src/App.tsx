@@ -13,6 +13,7 @@ import { PortfolioData, Project, ThemeMode } from './types/portfolio';
 import { LiquidCanvas } from './components/LiquidCanvas';
 import { NavigationBar } from './components/NavigationBar';
 import { HeroSection } from './components/HeroSection';
+import { PortfolioHighlights } from './components/PortfolioHighlights';
 import { ProjectShowcase } from './components/ProjectShowcase';
 import { ProjectModal } from './components/ProjectModal';
 import { SkillsRadar } from './components/SkillsRadar';
@@ -261,6 +262,9 @@ export default function App() {
           onContactClick={() => scrollToSection('contact')}
           onOpenCLI={() => setCliOpen(true)}
         />
+
+        <PortfolioHighlights capstone={(data.allProjects ?? data.featuredProjects).some(project => project.id === 'catsoopv2')}
+          fcmb={data.experience.some(role => role.id === 'exp-fcmb')} />
 
         <ProjectShowcase 
           projects={data.allProjects && data.allProjects.length > 0 ? data.allProjects : data.featuredProjects}

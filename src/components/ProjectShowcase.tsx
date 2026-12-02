@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MotionText } from './PortfolioMotion';
 import { 
@@ -23,6 +23,25 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
   onSelectProject
 }) => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [linkedProject, setLinkedProject] = useState('');
+
+  useEffect(() => {
+    function followProjectLink() {
+      const id = window.location.hash.slice(1);
+      if (!id.startsWith('project-card-')) return;
+      setActiveCategory('All');
+      setLinkedProject(id);
+    }
+    followProjectLink();
+    window.addEventListener('hashchange', followProjectLink);
+    return () => window.removeEventListener('hashchange', followProjectLink);
+  }, []);
+
+  useEffect(() => {
+    if (!linkedProject || activeCategory !== 'All') return;
+    document.getElementById(linkedProject)?.scrollIntoView();
+    setLinkedProject('');
+  }, [linkedProject, activeCategory]);
 
   const categories = [
     { label: 'All', icon: Sparkles },
@@ -117,7 +136,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({
               initial="hidden"
               animate="visible"
               exit={{ opacity: 0, scale: 0.96 }}
-              className="group border border-white/[0.08] bg-[#161617] rounded-[28px] p-7 sm:p-8 flex flex-col justify-between space-y-5 shadow-2xl"
+              className="group scroll-mt-24 border border-white/[0.08] bg-[#161617] rounded-[28px] p-7 sm:p-8 flex flex-col justify-between space-y-5 shadow-2xl"
               id={`project-card-${project.id}`}
             >
               {/* Top Info */}
