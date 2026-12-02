@@ -115,9 +115,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         >
           {/* Hero Headline with English & German Typewriter */}
           <motion.div variants={fadeInUp} className="space-y-4">
-            <h1 className="apple-headline text-4xl sm:text-6xl lg:text-7xl font-bold text-white min-h-[2.4em] sm:min-h-[2.2em] leading-[1.08]">
-              {renderTypedTitle(reduced ? englishPhrase : displayedText)}
-              {!reduced && <span aria-hidden="true" className="inline-block w-1 h-7 sm:h-11 lg:h-14 ml-1.5 bg-sky-400 align-middle animate-pulse" />}
+            <h1 aria-label={englishPhrase} className="hero-typewriter apple-headline text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.08]">
+              {phrases.map(phrase => <span key={phrase} className="hero-typewriter-reserve" aria-hidden="true">{renderTypedTitle(phrase)}<span className="hero-typewriter-caret" /></span>)}
+              <span aria-hidden="true">{renderTypedTitle(reduced ? englishPhrase : displayedText)}
+                {!reduced && <span className="hero-typewriter-caret animate-pulse" />}
+              </span>
             </h1>
           </motion.div>
 

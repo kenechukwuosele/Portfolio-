@@ -1,22 +1,10 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: "Geist Serif";
-  src: url("/GeistSerif-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-
-@theme {
-  --font-sans: "Geist Serif", Georgia, serif;
-  --font-serif: "Geist Serif", Georgia, serif;
-  --font-mono: "Geist Serif", Georgia, serif;
-}
-
 @layer base {
   :root {
-    --font-display: "Geist Serif", Georgia, serif;
-    --font-text: "Geist Serif", Georgia, serif;
+    --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-text: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
   }
 
   *, *::before, *::after {
@@ -44,6 +32,16 @@
 }
 
 .title-word { display: inline-block; white-space: nowrap; }
+.hero-typewriter { display: grid; }
+.hero-typewriter > span { grid-area: 1 / 1; align-self: start; }
+.hero-typewriter-reserve { visibility: hidden; }
+.hero-typewriter-caret { display: inline-block; width: .055em; height: .78em; margin-left: .08em; vertical-align: -.06em; background: #38bdf8; }
+.contribution-grid { display: grid; grid-template: repeat(7, auto) / repeat(26, minmax(0, 1fr)); grid-auto-flow: column; gap: clamp(2px, .5vw, 5px); max-width: 42rem; }
+.contribution-grid span { aspect-ratio: 1; background: #29323a; border-radius: 2px; }
+.contribution-grid [data-level="1"] { background: #175070; }
+.contribution-grid [data-level="2"] { background: #187baa; }
+.contribution-grid [data-level="3"] { background: #38bdf8; }
+.contribution-grid [data-level="4"] { background: #a4e4ff; }
 .title-i, .title-period { position: relative; display: inline-block; }
 .title-i > .title-dot {
   position: absolute;

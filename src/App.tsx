@@ -7,6 +7,8 @@ import React, { useState, useEffect } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import { FooterChariot, PortfolioCursor } from './components/PortfolioMotion';
 import { initialPortfolioData } from './data/portfolioData';
+import { refreshProjectCatalog } from './data/recentProjects';
+import { GitHubActivity } from './components/GitHubActivity';
 import { PortfolioData, Project, ThemeMode } from './types/portfolio';
 import { LiquidCanvas } from './components/LiquidCanvas';
 import { NavigationBar } from './components/NavigationBar';
@@ -21,18 +23,24 @@ import { AdminPanel } from './components/AdminPanel';
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 
 const STORAGE_KEY = 'kene_portfolio_data';
+const CATALOG_KEY = 'kene_portfolio_catalog_2026_12';
+const defaultData = { ...initialPortfolioData, allProjects: refreshProjectCatalog(initialPortfolioData.allProjects) };
 
 export default function App() {
   const [data, setData] = useState<PortfolioData>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return JSON.parse(saved);
+        const savedData = JSON.parse(saved) as PortfolioData;
+        return localStorage.getItem(CATALOG_KEY) ? savedData : {
+          ...savedData,
+          allProjects: refreshProjectCatalog(savedData.allProjects ?? savedData.featuredProjects),
+        };
       }
     } catch (e) {
       console.error('Failed to load saved portfolio data', e);
     }
-    return initialPortfolioData;
+    return defaultData;
   });
   const [theme, setTheme] = useState<ThemeMode>('dark');
   const [viscosity, setViscosity] = useState<number>(0.25);
@@ -46,6 +54,7 @@ export default function App() {
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      localStorage.setItem(CATALOG_KEY, '1');
     } catch (e) {
       console.error('Failed to persist portfolio data', e);
     }
@@ -199,7 +208,7 @@ export default function App() {
     } catch (e) {
       console.error(e);
     }
-    setData(initialPortfolioData);
+    setData(defaultData);
   };
 
   const handleImportData = (newData: PortfolioData) => {
@@ -258,7 +267,8 @@ export default function App() {
           onSelectProject={(project) => setSelectedProject(project)}
         />
 
-        <SkillsRadar 
+        <GitHubActivity />
+        <SkillsRadar
           skillCategories={data.skillCategories}
         />
 
